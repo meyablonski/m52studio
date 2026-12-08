@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>m52.studio</title>
+<meta name="description" content="Makiety interaktywne i spacery 3D mieszkań dla deweloperów. Bydgoszcz i Toruń.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2E2317">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Rubik:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #2E2317;
+    --ink: #FFFFFF;
+    --ink-muted: #BFBEB9;
+    --border: #5A4B3E;
+    --dot: #A0725A;
+    --display: Newsreader, Georgia, "Times New Roman", serif;
+    --body: Rubik, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 16px/26px var(--body);
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 64px 16px;
+  }
+  .logo { width: 170px; height: auto; display: block; }
+  h1 {
+    font: 400 26px/32px var(--display);
+    margin: 64px 0 0;
+    max-width: 22ch;
+    text-wrap: balance;
+  }
+  .kontakt {
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 40px;
+  }
+  .kontakt a {
+    color: var(--ink);
+    text-decoration: none;
+    font: 400 15px/20px var(--body);
+    letter-spacing: 0.01em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid transparent;
+  }
+  .kontakt a::before {
+    content: "";
+    width: 6px; height: 6px;
+    border-radius: 9999px;
+    background: var(--dot);
+  }
+  .kontakt a:hover { border-bottom-color: var(--border); }
+  .kontakt a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  @media (min-width: 720px) {
+    main { padding: 64px 40px; }
+    .logo { width: 210px; }
+    h1 { font-size: 34px; line-height: 40px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="/assets/m52studio-pionowy-na-ciemne.svg" alt="m52.studio" width="210" height="200">
+  <h1>Makiety interaktywne i spacery 3D mieszkań dla deweloperów. Bydgoszcz i&nbsp;Toruń.</h1>
+  <ul class="kontakt">
+    <li><a href="tel:+48501698896">501 698 896</a></li>
+    <li><a href="https://www.instagram.com/m52.films/" rel="noopener">instagram @m52.films</a></li>
+  </ul>
+</main>
+</body>
+</html>
