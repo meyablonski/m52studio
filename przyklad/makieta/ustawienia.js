@@ -3,7 +3,7 @@ window.MAKIETA_USTAWIENIA = {
  "podtytul": "Wersja demonstracyjna",
  "kolor": "#3d4a52",
  "podpis": {
-  "tekst": "Realizacja: m52.films",
+  "tekst": "Realizacja: m52.studio",
   "link": "https://www.instagram.com/m52.films/"
  },
  "tylko3d": true,
