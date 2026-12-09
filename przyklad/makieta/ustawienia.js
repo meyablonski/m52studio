@@ -4,7 +4,7 @@ window.MAKIETA_USTAWIENIA = {
  "kolor": "#3d4a52",
  "podpis": {
   "tekst": "Realizacja: m52.studio",
-  "link": "https://www.instagram.com/m52.films/"
+  "link": "https://m52.studio/"
  },
  "tylko3d": true,
  "wyroznij_spacer": true,
