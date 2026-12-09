@@ -446,7 +446,7 @@
       `<button class="zamknij" aria-label="Zamknij">×</button>` +
       (U.tylko3d ? `<div class="karta r3d">${r3d ? `<img class="obraz3d" src="${esc(r3d)}" alt="Rzut 3D mieszkania ${PM}${esc(m.nr)}">` : `<div class="brak">Rzut 3D w przygotowaniu</div>`}</div>` :
       r3d ? `<div class="karta r3d"><div class="przelacznik maly"><button class="aktywna" data-w="3d">Rzut 3D</button><button data-w="2d">Rzut 2D</button></div><img class="obraz3d" src="${esc(r3d)}" alt="Rzut 3D mieszkania ${PM}${esc(m.nr)}">${m.karta ? `<img class="obraz2d" src="${esc(m.karta)}" alt="Karta mieszkania ${PM}${esc(m.nr)}" hidden>` : ""}</div>`
-        : `<div class="karta">${m.karta ? `<img src="${esc(m.karta)}" alt="Karta mieszkania ${PM}${esc(m.nr)}">` : `<div class="brak">Brak karty mieszkania</div>`}</div>`) +
+        : `<div class="karta">${m.karta ? `<img src="${esc(m.karta)}" alt="Karta mieszkania ${PM}${esc(m.nr)}">` : `<div class="brak">${s === "sprzedane" ? "Mieszkanie sprzedane" : "Brak karty mieszkania"}</div>`}</div>`) +
       `<div class="info">` +
       `<div><span class="znaczek s-${s}">${statusNazwa[s]}</span></div>` +
       `<h3>Mieszkanie ${PM}${esc(m.nr)}</h3><div class="gdzie">${esc(b.nazwa)} · ${pietroNazwa(p.nr).toLowerCase()}</div>` +
