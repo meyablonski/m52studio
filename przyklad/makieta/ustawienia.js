@@ -1,7 +1,6 @@
 window.MAKIETA_USTAWIENIA = {
  "nazwa": "Przykładowe osiedle",
  "podtytul": "Wersja demonstracyjna",
- "kolor": "#3d4a52",
  "podpis": {
   "tekst": "m52.studio",
   "logo": "m52studio.svg",
