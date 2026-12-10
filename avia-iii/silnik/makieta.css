@@ -1,5 +1,5 @@
 /* Interaktywna makieta inwestycji: wyglad (wspolny dla wszystkich inwestycji) */
-@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Rubik:ital,wght@0,300;0,400;0,500;1,300&display=swap");   /* 10.12: kroje z design systemu m52.studio */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap");   /* 10.12: krój z design systemu m52.studio (Beton) */
 :root {
   --akcent: #7a4b37;          /* kolor marki (nadpisywany w ustawieniach) */
   --wolne: 72, 150, 82;
@@ -232,97 +232,104 @@ button { font: inherit; color: inherit; }
 #makieta.pion .podpowiedz { bottom: calc(25vh + 18px); font-size: 12.5px; padding: 7px 13px; }
 
 /* =====================================================================================
-   10.12.2026: design system m52.studio (brand/DESIGN.md) dla wszystkich makiet.
-   Newsreader 400 (nazwy, naglowki) + Rubik (tekst, przyciski malymi literami), ziemia #2E2317 i glina #744231,
-   bez cieni, pigulek i szkla: linia 1 px, zaokraglenia 4 px (przyciski, znaczki) / 8 px (panele) / 16 px (okno).
-   Kolory statusow zostaja rozne (zielen / ochra / taupe), ale stonowane; spacer 3D w terakocie zamiast niebieskiego.
-   Przywrocenie: _kopie/makieta.css.2026-12-10_przed_design_system (w spacer-3d/_kopie).
+   10.12.2026: m52.studio · design system BETON (artefakt claude.ai „m52.studio — nowe logo”) dla wszystkich makiet.
+   Kolory: smola #161514 (tekst), beton #EDEAE4 (tlo paneli), cegla #D2491E (akcent), zwir #8F8A82 (linie).
+   Krój: Bricolage Grotesque 800 (nazwy, naglowki) i 500 (tekst, przyciski malymi literami). Bez cieni i bez zaokraglen.
+   Statusy zostaja rozne (zielen / ochra / szary); spacer 3D w cegle.
+   Przywrocenie: spacer-3d/_kopie/makieta.css.2026-12-10_przed_beton (albo ..._przed_design_system: sprzed 10.12).
    ===================================================================================== */
 :root {
-  --akcent: #744231;
+  --akcent: #D2491E;
   --wolne: 70, 138, 82;
-  --rezerwacja: 176, 124, 44;
-  --sprzedane: 150, 150, 150;   /* neutralny szary: taupe zlewal sie z terakota spaceru */
-  --spacer: 160, 114, 90;
-  --tlo-panelu: rgba(255, 255, 255, 0.96);
-  --tekst: #2E2317;
-  --tekst-2: #6E5F55;
-  --linia: rgba(46, 35, 23, 0.16);
+  --rezerwacja: 214, 154, 44;
+  --sprzedane: 150, 150, 150;
+  --spacer: 210, 73, 30;
+  --tlo-panelu: rgba(237, 234, 228, 0.97);
+  --tekst: #161514;
+  --tekst-2: #5C574F;
+  --linia: rgba(22, 21, 20, 0.14);
   --cien: none;
-  --r: 8px;
-  --serif: Newsreader, Georgia, "Times New Roman", serif;
-  --sans: Rubik, "Helvetica Neue", Arial, sans-serif;
+  --r: 0px;
+  --serif: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
 }
-html, body { background: #1D1D20; }
-button:focus-visible, .przycisk:focus-visible, .marka a:focus-visible { outline: 2px solid var(--akcent); outline-offset: 2px; }
+html, body { background: #161514; }
+body { font-weight: 500; }
+button:focus-visible, .przycisk:focus-visible, .marka a:focus-visible { outline: 2px solid #D2491E; outline-offset: 2px; }
 
-/* panele i etykiety: linia 1 px zamiast cienia */
-.marka, .panel, .pinezka, .okruszki button { border: 1px solid var(--linia); box-shadow: none; }
-.marka .nazwa { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; font-size: 26px; line-height: 1.1; color: var(--tekst); }
-.marka .podtytul { font-weight: 300; font-style: italic; }
-.pinezka { border-radius: 4px; }
+/* panele i etykiety: linia 1 px, bez cienia, proste rogi */
+.marka, .panel, .pinezka, .okruszki button { border: 1px solid var(--linia); box-shadow: none; border-radius: 0; }
+.marka .nazwa { font-family: var(--serif); font-weight: 800; letter-spacing: -.03em; font-size: 26px; line-height: 1.05; color: var(--tekst); }
+.marka .podtytul { font-weight: 500; }
 .pinezka::after { border-radius: 0; border-right: 1px solid var(--linia); border-bottom: 1px solid var(--linia); bottom: -7px; }
-.pinezka b { font-family: var(--serif); font-weight: 400; font-size: 17px; letter-spacing: 0; }
-.pinezka span { font-weight: 400; color: rgb(52, 92, 60); }
-.pinezka.wkrotce span { font-weight: 300; font-style: italic; }
+.pinezka b { font-weight: 800; font-size: 16px; letter-spacing: -.02em; }
+.pinezka span { font-weight: 500; color: rgb(46, 104, 58); }
+.pinezka.wkrotce span { font-weight: 500; color: var(--tekst-2); }
 
-/* przyciski: Rubik 400, male litery, 4 px */
-.okruszki button, .przelacznik button, .zakladki button, .przycisk { font-family: var(--sans); font-weight: 400; letter-spacing: .01em; text-transform: lowercase; }
-.okruszki button { border-radius: 4px; }
-.okruszki button:last-child { background: var(--tekst); border-color: var(--tekst); }
-.przelacznik { border-radius: 8px; background: rgba(46, 35, 23, 0.06); }
-.przelacznik button { border-radius: 4px; font-weight: 400; }
-.przelacznik button.aktywna { background: var(--tekst); color: #fff; box-shadow: none; }
-.zakladki button { border-radius: 4px; border-color: var(--linia); color: var(--tekst); }
-.zakladki button.aktywna { background: var(--tekst); border-color: var(--tekst); color: #fff; }
-.przycisk { border-radius: 4px; font-weight: 400; border-color: var(--akcent); color: var(--akcent); }
-.przycisk.glowny { background: var(--akcent); border-color: var(--akcent); color: #fff; }
-.przycisk:hover { filter: none; background: #F3F1F0; }
-.przycisk.glowny:hover { background: var(--tekst); border-color: var(--tekst); }
-.zamknij { border-radius: 4px; box-shadow: none; border: 1px solid var(--linia); color: var(--tekst); font-weight: 300; }
+/* przyciski: Bricolage 500, male litery, proste rogi */
+.okruszki button, .przelacznik button, .zakladki button, .przycisk { font-family: var(--sans); font-weight: 500; letter-spacing: 0; text-transform: lowercase; border-radius: 0; }
+.okruszki button:last-child { background: var(--tekst); border-color: var(--tekst); color: #EDEAE4; }
+.przelacznik { border-radius: 0; background: rgba(22, 21, 20, 0.07); }
+.przelacznik button.aktywna { background: var(--tekst); color: #EDEAE4; box-shadow: none; }
+.zakladki button { background: transparent; border-color: var(--linia); color: var(--tekst); }
+.zakladki button.aktywna { background: var(--tekst); border-color: var(--tekst); color: #EDEAE4; }
+.przycisk { background: transparent; border-color: var(--tekst); color: var(--tekst); }
+.przycisk.glowny { background: #D2491E; border-color: #D2491E; color: #161514; }
+.przycisk:hover { filter: none; background: rgba(22, 21, 20, 0.07); }
+.przycisk.glowny:hover { background: var(--tekst); border-color: var(--tekst); color: #EDEAE4; }
+.zamknij { border-radius: 0; box-shadow: none; border: 1px solid var(--linia); background: #EDEAE4; color: var(--tekst); }
 
 /* panel boczny i lista */
-.panel h2 { font-family: var(--serif); font-weight: 400; font-size: 22px; letter-spacing: 0; }
-.panel.kompakt h2 { font-family: var(--sans); font-size: 12px; font-weight: 400; text-transform: lowercase; letter-spacing: .06em; }
-.wiersz { border-radius: 4px; }
-.wiersz:hover, .wiersz.podswietl { background: rgba(46, 35, 23, 0.05); }
-.wiersz.wybrany { background: #F3F1F0; box-shadow: none; }
-.wiersz .glowna, .wiersz .cena { font-weight: 500; }
-.znaczek { border-radius: 4px; font-weight: 400; }
-.znaczek.s-wolne { background: rgba(var(--wolne), 0.14); color: rgb(52, 92, 60); }
-.znaczek.s-rezerwacja { background: rgba(var(--rezerwacja), 0.18); color: rgb(122, 82, 20); }
-.znaczek.s-sprzedane { background: rgba(var(--sprzedane), 0.22); color: var(--tekst-2); }
-.znaczek.s-spacer { background: rgba(var(--spacer), 0.18); color: var(--akcent); }
-.znaczek.s-wkrotce { background: rgba(46, 35, 23, 0.06); }
-.legenda i { border-radius: 2px; }
+.panel h2 { font-family: var(--serif); font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
+.panel.kompakt h2 { font-family: var(--sans); font-size: 12px; font-weight: 500; text-transform: lowercase; letter-spacing: .08em; }
+.wiersz { border-radius: 0; }
+.wiersz:hover, .wiersz.podswietl { background: rgba(22, 21, 20, 0.05); }
+.wiersz.wybrany { background: rgba(22, 21, 20, 0.08); box-shadow: none; }
+.wiersz .glowna { font-weight: 800; letter-spacing: -.01em; }
+.wiersz .cena { font-weight: 500; }
+.znaczek { border-radius: 0; font-weight: 500; }
+.znaczek.s-wolne { background: rgba(var(--wolne), 0.14); color: rgb(46, 104, 58); }
+.znaczek.s-rezerwacja { background: rgba(var(--rezerwacja), 0.2); color: rgb(122, 82, 20); }
+.znaczek.s-sprzedane { background: rgba(var(--sprzedane), 0.2); color: var(--tekst-2); }
+.znaczek.s-spacer { background: rgba(var(--spacer), 0.16); color: #A3391A; }
+.znaczek.s-wkrotce { background: rgba(22, 21, 20, 0.06); }
+.legenda i { border-radius: 0; }
 
-/* dymek, podpowiedz, komunikat: pelna ziemia, bez rozmycia */
-.dymek, .komunikat { border-radius: 4px; box-shadow: none; background: var(--tekst); }
-.podpowiedz { background: rgba(46, 35, 23, 0.9); backdrop-filter: none; -webkit-backdrop-filter: none; border-radius: 4px; font-weight: 300; }
-.znak-wodny { font-weight: 300; font-style: italic; }
+/* dymek, podpowiedz, komunikat: pelna smola, bez rozmycia */
+.dymek, .komunikat { border-radius: 0; box-shadow: none; background: var(--tekst); color: #EDEAE4; }
+.podpowiedz { background: rgba(22, 21, 20, 0.9); color: #EDEAE4; backdrop-filter: none; -webkit-backdrop-filter: none; border-radius: 0; }
+.znak-wodny { font-weight: 500; }
 
 /* karta mieszkania */
-.okno-tlo { background: rgba(46, 35, 23, 0.55); backdrop-filter: none; -webkit-backdrop-filter: none; }
-.okno { border-radius: 16px; box-shadow: none; }
-.okno h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; letter-spacing: -.01em; }
-.okno dd { font-weight: 500; }
-.okno .stopka { font-weight: 300; font-style: italic; }
+.okno-tlo { background: rgba(22, 21, 20, 0.55); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.okno { border-radius: 0; box-shadow: none; background: #EDEAE4; }
+.okno .karta { background: #FFFFFF; }
+.okno h3 { font-family: var(--serif); font-weight: 800; font-size: 30px; letter-spacing: -.03em; }
+.okno dd { font-weight: 800; }
+.okno .stopka { font-weight: 500; }
 .okno .karta.r3d { background: var(--tekst); }
-.okno .karta .przelacznik.maly button.aktywna { background: #fff; color: var(--tekst); }
+.okno .karta .przelacznik.maly { border-radius: 0; }
+.okno .karta .przelacznik.maly button.aktywna { background: #EDEAE4; color: var(--tekst); }
 
-/* pietro w 3D: jednolite tlo ziemi zamiast gradientu, kadr bez cienia i zaokraglen */
+/* pietro w 3D: jednolite tlo smoly, kadr bez cienia i zaokraglen */
 .warstwa.rzut.w3d { background: var(--tekst); }
 .rzut.w3d .obraz { border-radius: 0; box-shadow: none; }
-.marka .podpis { font-weight: 400; color: var(--akcent); }
+.marka .podpis { font-weight: 500; color: #A3391A; }
+
+/* znak m52.studio, uklad poziomy (czyste, jasne tlo panelu): m52 + ceglany kwadrat, obok „studio”; min. 80 px */
+.marka .podpis.znak { margin-top: 10px; line-height: 0; text-decoration: none; }
+.m52-poziomy { display: inline-flex; align-items: baseline; gap: .233em; font: 800 34px/.9 "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; color: #161514; }
+.m52-poziomy .z { display: inline-flex; align-items: baseline; letter-spacing: -.06em; }
+.m52-poziomy .z i { display: inline-block; width: .1667em; height: .1667em; background: #D2491E; margin-left: .078em; }
+.m52-poziomy .d { font-weight: 500; font-size: .4em; letter-spacing: -.01em; }
+@media (min-width: 900px) and (orientation: landscape) { #makieta:has(.marka .podpis.znak) .panel { top: 140px; } }
 
 @media (max-width: 899px), (orientation: portrait) {
   .marka .nazwa { font-size: 21px; }
   .panel h2 { font-size: 19px; }
+  .m52-poziomy { font-size: 30px; }
 }
 @media (max-width: 600px) {
-  .pinezka { border-radius: 4px; }
-  .pinezka b { font-size: 14px; }
+  .pinezka b { font-size: 13.5px; }
 }
 #makieta.pion .panel h2 { font-size: 17px; }
-/* 10.12: panel z logo autora jest wyzszy, wiec lista zaczyna sie nizej (tylko komputer, na telefonie panel jest na dole) */
-@media (min-width: 900px) and (orientation: landscape) { #makieta:has(.marka .podpis.logo) .panel { top: 156px; } }

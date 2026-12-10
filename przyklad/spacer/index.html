@@ -6,7 +6,7 @@
 <title>Spacer 3D · mieszkanie M10</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Rubik:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
 <style>
   :root { --ziemia: #2E2317; --ziemia-80: rgba(46, 35, 23, .82); --bialy: #FFFFFF; --kamien: #BFBEB9; --terakota: #A0725A; --papier: #F3F1F0; }
   * { box-sizing: border-box; }
@@ -69,8 +69,33 @@
     .pasek h1 { font-size: 17px; }
     .przelacznik { gap: 2px; padding: 3px; }
     .przelacznik button { padding: 6px 8px; font-size: 13px; line-height: 18px; white-space: nowrap; }
-    .logo { height: 34px; top: auto; right: auto; left: 16px; bottom: calc(var(--menu-h, 40px) + 16px); }   /* 10.12: min. 120 px szerokosci (design system); na telefonie lewy dol nad menu, zeby nie zaslanial nazwy mieszkania */
+    .m52-blok { font-size: 26px; right: 8px; }   /* 10.12: blok 65 px (min. 64 px wg Betonu) */
   }
+
+  /* ===== 10.12.2026: m52.studio · design system BETON (artefakt „m52.studio — nowe logo”) =====
+     smola #161514, beton #EDEAE4, cegla #D2491E, zwir #8F8A82; Bricolage Grotesque 800 / 500; bez zaokraglen */
+  :root { --ziemia: #161514; --ziemia-80: rgba(22, 21, 20, .86); --kamien: #BDB7AD; --terakota: #D2491E; --papier: #EDEAE4; }
+  html, body { background: #161514; }
+  body { font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; font-weight: 500; }
+  .panel { border-radius: 0; border-color: rgba(237, 234, 228, .14); }
+  .pasek h1 { font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; font-weight: 800; letter-spacing: -.02em; }
+  .lbl { font-weight: 500; }
+  .przelacznik button { font-family: inherit; font-weight: 500; border-radius: 0; }
+  .przelacznik button[aria-pressed="true"], .przelacznik button[aria-current="true"] { background: #EDEAE4; color: #161514; }
+  button:focus-visible, .mapa-p:focus-visible { outline-color: #D2491E; }
+  .mapa { border-radius: 0; }
+  .punkt .krazek { background: rgba(22, 21, 20, .28); }
+  .punkt:hover .krazek { background: rgba(210, 73, 30, .6); }
+  .punkt .podpis { border-radius: 0; font-family: inherit; font-weight: 500; }
+  #rzut .rp { font-family: inherit; font-weight: 500; border-radius: 0; }
+  #rzut .rp::before { border-radius: 0; }
+  .info { font-family: inherit; font-style: normal; font-weight: 500; }
+  /* znak m52.studio w wersji blok (na zdjeciu): smola, m52 w kolorze betonu, ceglany kwadrat w prawym dolnym rogu; min. 64 px */
+  .m52-blok { position: fixed; right: 16px; top: 16px; z-index: 6; display: flex; align-items: center; justify-content: center;
+    width: 2.512em; height: 1.453em; font: 800 30px/.9 "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.06em;
+    background: #161514; color: #EDEAE4; }
+  .m52-blok .z { margin-right: .116em; }
+  .m52-blok i { position: absolute; right: .151em; bottom: .151em; width: .186em; height: .186em; background: #D2491E; }
 </style>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
 </head>
@@ -78,7 +103,7 @@
 <div id="scena" aria-label="Panorama 360 stopni, przeciągnij, żeby się rozejrzeć"></div>
 <div id="rzut" aria-label="Rzut 3D mieszkania"><div class="ramka"><img id="rzut-img" alt="Rzut 3D mieszkania M10"></div></div>
 <div class="pasek panel"><div class="lbl">spacer 3d · wersja demonstracyjna</div><h1>Mieszkanie M10 · 41,14 m²</h1></div>
-<img class="logo" src="logo.svg" alt="m52.studio">
+<div class="m52-blok" role="img" aria-label="m52.studio"><span class="z">m52</span><i></i></div>
 <div class="gora">
   <nav class="przelacznik panel" aria-label="Widok"><button id="w-spacer" aria-pressed="true">spacer</button><button id="w-rzut" aria-pressed="false">rzut 3d</button></nav>
   <nav class="przelacznik panel" aria-label="Styl wnętrza" id="style"></nav>
@@ -169,7 +194,7 @@ function oznaczStyl() { st.querySelectorAll('button').forEach(b => b.setAttribut
 const NS = 'http://www.w3.org/2000/svg';
 const svg = document.getElementById('mapa-svg');
 svg.setAttribute('viewBox', `0 0 ${RZUT.w} ${RZUT.h}`);
-const stozek = document.createElementNS(NS, 'path'); stozek.setAttribute('fill', 'rgba(160,114,90,.5)'); svg.appendChild(stozek);
+const stozek = document.createElementNS(NS, 'path'); stozek.setAttribute('fill', 'rgba(210,73,30,.45)'); svg.appendChild(stozek);
 const mx = x => (x - RZUT.x0), my = y => (y - RZUT.y0);
 for (const k in P) {
   const c = document.createElementNS(NS, 'circle');
@@ -193,7 +218,7 @@ function rysujMape() {
   const [ax, ay] = pt(yaw + pol), [bx, by] = pt(yaw - pol);
   stozek.setAttribute('d', `M${cx},${cy} L${ax},${ay} L${bx},${by} Z`);
   svg.querySelectorAll('circle').forEach(c => { const on = c.dataset.k === akt;
-    c.setAttribute('fill', on ? '#A0725A' : '#2E2317'); c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', on ? 7 : 5); });
+    c.setAttribute('fill', on ? '#D2491E' : '#161514'); c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', on ? 7 : 5); });
 }
 
 // --- przejscia

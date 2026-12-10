@@ -3,7 +3,7 @@ window.MAKIETA_USTAWIENIA = {
  "podtytul": "Wersja demonstracyjna",
  "podpis": {
   "tekst": "m52.studio",
-  "logo": "m52studio.svg",
+  "znak": "beton",
   "link": "https://m52.studio/"
  },
  "tylko3d": true,

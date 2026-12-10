@@ -6,29 +6,28 @@
 <title>m52.studio</title>
 <meta name="description" content="Makiety interaktywne i spacery 3D mieszkań dla deweloperów. Bydgoszcz i Toruń.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#2E2317">
+<meta name="theme-color" content="#EDEAE4">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Rubik:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
 <style>
+  /* m52.studio · design system BETON (10.12.2026): smola #161514, beton #EDEAE4, cegla #D2491E, zwir #8F8A82; Bricolage Grotesque 800 / 500 */
   :root {
-    --paper: #2E2317;
-    --ink: #FFFFFF;
-    --ink-muted: #BFBEB9;
-    --border: #5A4B3E;
-    --dot: #A0725A;
-    --display: Newsreader, Georgia, "Times New Roman", serif;
-    --body: Rubik, "Helvetica Neue", Arial, sans-serif;
+    --beton: #EDEAE4;
+    --smola: #161514;
+    --cegla: #D2491E;
+    --tekst-2: #5C574F;
+    --font: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
     min-height: 100vh;
     min-height: 100svh;
-    background: var(--paper);
-    color: var(--ink);
-    font: 400 16px/26px var(--body);
+    background: var(--beton);
+    color: var(--smola);
+    font: 500 16px/26px var(--font);
     display: flex;
     flex-direction: column;
     -webkit-font-smoothing: antialiased;
@@ -42,12 +41,16 @@
     text-align: center;
     padding: 64px 16px;
   }
-  .logo { width: 170px; height: auto; display: block; }
+  /* znak klasyczny: m52 + ceglany kwadrat (bok = 1/6 kroju), pod spodem „studio”; pole ochronne 2k */
+  .znak { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .022em; font-size: 96px; line-height: .9; text-align: left; }
+  .znak .z { display: flex; align-items: baseline; font-weight: 800; letter-spacing: -.06em; }
+  .znak .z i { display: inline-block; width: .1667em; height: .1667em; background: var(--cegla); margin-left: .078em; }
+  .znak .d { font-weight: 500; font-size: .1667em; line-height: 1.2; letter-spacing: -.01em; padding-left: .27em; }
   h1 {
-    font: 400 26px/32px var(--display);
+    font: 800 28px/32px var(--font);
+    letter-spacing: -.02em;
     margin: 64px 0 0;
-    max-width: 22ch;
-    letter-spacing: 0;
+    max-width: 20ch;
     text-wrap: balance;
   }
   .kontakt {
@@ -60,34 +63,28 @@
     gap: 8px 40px;
   }
   .kontakt a {
-    color: var(--ink);
+    color: var(--smola);
     text-decoration: none;
-    font: 400 15px/20px var(--body);
-    letter-spacing: 0.01em;
+    font: 500 15px/20px var(--font);
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 8px 0;
     border-bottom: 1px solid transparent;
   }
-  .kontakt a::before {
-    content: "";
-    width: 6px; height: 6px;
-    border-radius: 9999px;
-    background: var(--dot);
-  }
-  .kontakt a:hover { border-bottom-color: var(--border); }
-  .kontakt a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .kontakt a::after { content: ""; width: 6px; height: 6px; background: var(--cegla); }
+  .kontakt a:hover { border-bottom-color: var(--smola); }
+  .kontakt a:focus-visible { outline: 2px solid var(--cegla); outline-offset: 2px; }
   @media (min-width: 720px) {
     main { padding: 64px 40px; }
-    .logo { width: 210px; }
-    h1 { font-size: 44px; line-height: 48px; letter-spacing: -0.005em; }   /* 10.12: styl h2 z design systemu (44/48), zamiast spoza skali 34/40 */
+    .znak { font-size: 150px; }
+    h1 { font-size: 52px; line-height: 54px; letter-spacing: -.03em; }
   }
 </style>
 </head>
 <body>
 <main>
-  <img class="logo" src="/assets/m52studio-pionowy-na-ciemne.svg" alt="m52.studio" width="210" height="200">
+  <div class="znak" role="img" aria-label="m52.studio"><span class="z" aria-hidden="true">m52<i></i></span><span class="d" aria-hidden="true">studio</span></div>
   <h1>Makiety interaktywne i spacery 3D mieszkań dla deweloperów. Bydgoszcz i&nbsp;Toruń.</h1>
   <ul class="kontakt">
     <li><a href="tel:+48501698896">501 698 896</a></li>

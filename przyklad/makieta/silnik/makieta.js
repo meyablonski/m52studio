@@ -98,7 +98,7 @@
   const pasek = el("div", "pasek");
   const okruszki = el("div", "okruszki");
   const marka = el("div", "marka", `<div class="nazwa">${esc(U.nazwa || "")}</div><div class="podtytul">${esc(U.podtytul || "")}</div>` +
-    (U.podpis ? (U.podpis.logo ? `<a class="podpis logo" href="${esc(U.podpis.link || "#")}" target="_blank" rel="noopener"><img src="${esc(U.podpis.logo)}" alt="${esc(U.podpis.tekst || "")}"></a>` : `<a class="podpis" href="${esc(U.podpis.link || "#")}" target="_blank" rel="noopener">${esc(U.podpis.tekst || "")}</a>`) : ""));   // 04.12: podpis autora (wersja demo); 10.12: logo zamiast tekstu, jesli podane
+    (U.podpis ? (U.podpis.znak ? `<a class="podpis znak" href="${esc(U.podpis.link || "#")}" target="_blank" rel="noopener" aria-label="${esc(U.podpis.tekst || "m52.studio")}"><span class="m52-poziomy" aria-hidden="true"><span class="z">m52<i></i></span><span class="d">studio</span></span></a>` : U.podpis.logo ? `<a class="podpis logo" href="${esc(U.podpis.link || "#")}" target="_blank" rel="noopener"><img src="${esc(U.podpis.logo)}" alt="${esc(U.podpis.tekst || "")}"></a>` : `<a class="podpis" href="${esc(U.podpis.link || "#")}" target="_blank" rel="noopener">${esc(U.podpis.tekst || "")}</a>`) : ""));   // 04.12: podpis autora (wersja demo); 10.12: znak m52.studio (Beton, z kroju) albo plik logo, jesli podane
   pasek.append(okruszki, marka);
   const panel = el("div", "panel");
   const podpowiedz = el("div", "podpowiedz");
