@@ -239,3 +239,7 @@ button { font: inherit; color: inherit; }
 .marka .podpis:hover { text-decoration: underline; }
 .okno .karta.r3d .brak { color: rgba(255,255,255,.7); }
 @media (max-width: 520px) { .marka .podpis { font-size: 10.5px; } }
+/* --- logo autora zamiast tekstu (10.12.2026, design system m52.studio: uklad poziomy min. 120 px, pole ochronne 1/4 sygnetu) --- */
+.marka .podpis.logo { margin-top: 10px; line-height: 0; }
+.marka .podpis.logo:hover { text-decoration: none; }
+.marka .podpis.logo img { display: block; width: 120px; height: auto; margin-left: auto; }

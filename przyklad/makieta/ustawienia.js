@@ -3,7 +3,8 @@ window.MAKIETA_USTAWIENIA = {
  "podtytul": "Wersja demonstracyjna",
  "kolor": "#3d4a52",
  "podpis": {
-  "tekst": "Realizacja: m52.studio",
+  "tekst": "m52.studio",
+  "logo": "m52studio.svg",
   "link": "https://m52.studio/"
  },
  "tylko3d": true,
