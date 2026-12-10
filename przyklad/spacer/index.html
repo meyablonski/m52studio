@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
 <style>
-  :root { --ziemia: #2E2317; --ziemia-80: rgba(46, 35, 23, .82); --bialy: #FFFFFF; --kamien: #BFBEB9; --terakota: #A0725A; --papier: #F3F1F0; }
+  :root { --ziemia: #161514; --ziemia-80: rgba(22,21,20,.86); --bialy: #FFFFFF; --kamien: #BDB7AD; --terakota: #D2491E; --papier: #EDEAE4; }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--ziemia); overflow: hidden; }
-  body { font: 400 16px/26px Rubik, 'Helvetica Neue', Arial, sans-serif; color: var(--bialy); }
+  body { font: 400 16px/26px 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif; color: var(--bialy); }
   #scena { position: fixed; inset: 0; cursor: grab; touch-action: none; }
   #scena.ciagnie { cursor: grabbing; }
   #przejscie { position: fixed; inset: 0; background: var(--bialy); opacity: 0; pointer-events: none; transition: opacity .28s ease; z-index: 5; }
@@ -19,11 +19,11 @@
 
   .panel { background: var(--ziemia-80); border: 1px solid rgba(255,255,255,.14); border-radius: 4px; }
   .pasek { position: fixed; left: 16px; top: 16px; padding: 10px 16px; z-index: 6; }
-  .pasek h1 { font: 400 20px/24px Newsreader, Georgia, serif; margin: 0; }
+  .pasek h1 { font: 400 20px/24px 'Bricolage Grotesque', sans-serif; margin: 0; }
   .lbl { font-size: 12px; line-height: 16px; letter-spacing: .06em; text-transform: lowercase; color: var(--kamien); }
 
   .przelacznik { display: flex; gap: 4px; padding: 4px; }
-  .przelacznik button { font: 400 15px/20px Rubik, sans-serif; letter-spacing: .01em; text-transform: lowercase;
+  .przelacznik button { font: 400 15px/20px 'Bricolage Grotesque', sans-serif; letter-spacing: .01em; text-transform: lowercase;
     color: var(--bialy); background: transparent; border: 0; padding: 8px 14px; border-radius: 4px; cursor: pointer; }
   .przelacznik button:hover { background: rgba(255,255,255,.1); }
   .przelacznik button[aria-pressed="true"], .przelacznik button[aria-current="true"] { background: var(--bialy); color: var(--ziemia); }
@@ -51,12 +51,12 @@
   #rzut .ramka { position: relative; height: 100%; max-width: 100%; aspect-ratio: 705 / 870; }
   #rzut img { width: 100%; height: 100%; object-fit: contain; display: block; }
   #rzut .rp { position: absolute; transform: translate(-50%, -50%); border: 0; cursor: pointer; background: var(--ziemia); color: #fff;
-    font: 400 13px/20px Rubik, sans-serif; text-transform: lowercase; padding: 4px 10px; border-radius: 4px; white-space: nowrap; }
+    font: 400 13px/20px 'Bricolage Grotesque', sans-serif; text-transform: lowercase; padding: 4px 10px; border-radius: 4px; white-space: nowrap; }
   #rzut .rp::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--terakota); margin-right: 6px; }
   #rzut .rp:hover { background: var(--terakota); }
   #rzut.on ~ .mapa, #rzut.on ~ .info { display: none; }
 
-  .info { position: fixed; left: 16px; bottom: 16px; max-width: 300px; font: italic 300 13px/20px Rubik, sans-serif; color: var(--kamien); padding: 8px 12px; z-index: 6; }
+  .info { position: fixed; left: 16px; bottom: 16px; max-width: 300px; font: 500 13px/20px 'Bricolage Grotesque', sans-serif; color: var(--kamien); padding: 8px 12px; z-index: 6; }
   .logo { position: fixed; right: 16px; top: 16px; height: 40px; opacity: .95; z-index: 6; }
   @media (max-width: 900px) {
     .gora { top: 84px; }
