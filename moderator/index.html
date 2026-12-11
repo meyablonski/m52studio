@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Wycena dla Grupy Moderator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+/* Layout: brand header, options column on the left, sticky summary on the right (stacks on phones). Single light m52 look by choice. */
+:root {
+  --ziemia: #161514;
+  --terakota: #A3391A;
+  --kamien: #BDB7AD;
+  --taupe: #5C574F;
+  --tlo: #F5F3EF;
+  --papier: #EDEAE4;
+  --jasny: #D2491E;
+  --serif: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+body { background: var(--papier); color: var(--ziemia); font-family: var(--sans); font-weight: 300; font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 32px 56px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.head img { height: 30px; width: auto; display: block; }
+.eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--taupe); font-weight: 400; }
+h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.05; letter-spacing: -0.015em; }
+h1 em, h2 em { font-style: normal; font-weight: 800; }
+.intro { display: grid; gap: 10px; }
+.intro p { margin: 0; max-width: 60ch; color: var(--taupe); }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+@media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+
+.options { display: grid; gap: 12px; min-width: 0; }
+.opt { background: var(--tlo); border: 2px solid transparent; padding: 18px 20px; display: grid; gap: 12px; transition: border-color 0.15s ease; }
+.opt.on { border-color: var(--ziemia); background: var(--papier); }
+.opt-row { display: flex; align-items: center; gap: 16px; }
+.opt-main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.opt-name { font-family: var(--serif); font-size: 22px; line-height: 1.2; }
+.opt-desc { font-size: 14px; color: var(--taupe); }
+.opt-price { font-family: var(--serif); font-size: 19px; white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
+.opt-price small { display: block; font-family: var(--sans); font-size: 12px; color: var(--taupe); }
+.opt-sum { display: block; margin-top: 4px; font-family: var(--sans); font-size: 13px; font-weight: 400; color: var(--terakota); }
+.opt-sum.off { color: var(--kamien); }
+.free { font-size: 13px; color: var(--taupe); }
+.choice { display: flex; flex-wrap: wrap; gap: 8px; }
+.radio { display: flex; align-items: center; gap: 8px; border: 1px solid var(--kamien); padding: 10px 14px; min-height: 44px; cursor: pointer; font-size: 15px; background: var(--papier); }
+.radio input { width: 20px; height: 20px; accent-color: var(--ziemia); margin: 0; }
+.radio:has(input:checked) { border-color: var(--ziemia); background: var(--tlo); }
+.radio:has(input:focus-visible) { outline: 2px solid var(--terakota); outline-offset: 2px; }
+.fmt-row { display: flex; align-items: center; gap: 16px; padding-top: 12px; border-top: 1px solid var(--kamien); }
+.fmt-name { flex: 1; font-size: 16px; }
+.fmt-price { font-family: var(--serif); font-size: 19px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fmt-price small { font-family: var(--sans); font-size: 12px; color: var(--taupe); margin-left: 6px; }
+
+/* big touch toggle */
+.toggle { position: relative; width: 56px; height: 32px; flex: none; }
+.toggle input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+.toggle span { position: absolute; inset: 0; border-radius: 999px; background: var(--kamien); transition: background 0.15s ease; }
+.toggle span::after { content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--papier); transition: transform 0.15s ease; }
+.toggle input:checked + span { background: var(--ziemia); }
+.toggle input:checked + span::after { transform: translateX(24px); }
+.toggle input:focus-visible + span { outline: 2px solid var(--terakota); outline-offset: 3px; }
+
+.sub-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; color: var(--taupe); }
+
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--kamien); background: var(--papier); }
+.stepper button { font: inherit; font-size: 22px; width: 48px; height: 48px; border: 0; background: transparent; color: var(--ziemia); cursor: pointer; }
+.stepper button:disabled { color: var(--kamien); cursor: default; }
+.stepper button:focus-visible { outline: 2px solid var(--terakota); outline-offset: -2px; }
+.stepper output { min-width: 44px; text-align: center; font-family: var(--serif); font-size: 24px; font-variant-numeric: tabular-nums; }
+
+.check { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ziemia); cursor: pointer; }
+.check input { width: 22px; height: 22px; accent-color: var(--ziemia); margin: 0; }
+
+.summary { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); background: var(--ziemia); color: var(--papier); padding: 22px 22px 20px; display: grid; gap: 14px; }
+.summary h2 { font-size: 24px; }
+.lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; }
+.lines li { display: flex; justify-content: space-between; gap: 12px; color: #EDE7E1; }
+.lines li span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lines .empty { color: var(--jasny); font-style: normal; }
+.totals { border-top: 1px solid rgba(255,255,255,0.25); padding-top: 12px; display: grid; gap: 6px; }
+.tot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-variant-numeric: tabular-nums; }
+.tot.big span:last-child { font-family: var(--serif); font-size: 34px; line-height: 1.1; }
+.tot.small { font-size: 14px; color: #EDE7E1; }
+.deposit { font-size: 14px; color: var(--jasny); display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+.note { font-size: 12.5px; color: #EDE7E1; line-height: 1.5; margin: 0; }
+.reset { font: inherit; font-size: 13px; background: transparent; color: var(--jasny); border: 1px solid rgba(217,183,163,0.5); padding: 8px 12px; cursor: pointer; justify-self: start; }
+.reset:focus-visible { outline: 2px solid var(--jasny); outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.copy { font: inherit; font-size: 14px; font-weight: 400; background: var(--jasny); color: var(--ziemia); border: 0; padding: 10px 16px; cursor: pointer; min-height: 44px; }
+.copy:focus-visible { outline: 2px solid var(--papier); outline-offset: 2px; }
+.reset { min-height: 44px; }
+.copy-text { width: 100%; min-height: 160px; font: 13px/1.5 var(--sans); color: var(--ziemia); background: var(--papier); border: 0; padding: 10px; }
+.hint { background: var(--tlo); border-left: 3px solid var(--terakota); padding: 10px 14px; color: var(--ziemia) !important; font-size: 14px; }
+.foot { font-size: 12px; color: var(--taupe); border-top: 1px solid var(--kamien); padding-top: 12px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 560px) {
+  .opt-row { flex-wrap: wrap; }
+  .opt-main { flex-basis: calc(100% - 72px); }
+  .opt-price { width: 100%; text-align: left; padding-left: 0; }
+  .opt-row:has(.toggle) .opt-price { padding-left: 72px; }
+  .opt-row:not(:has(.toggle)) .opt-main { flex-basis: 100%; }
+  .opt-price small { display: inline; margin-left: 6px; }
+  #opt-inv .opt-price { padding-left: 0; }
+  .sub-row { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .opt, .toggle span, .toggle span::after { transition: none; } }
+
+/* ===== 10.12.2026: m52.studio · design system BETON (brand/DESIGN.md) ===== */
+body { font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; font-weight: 500; }
+h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; letter-spacing: -0.025em; }
+h1 em, h2 em, h3 em { font-style: normal; font-weight: 800; color: #D2491E; }
+em, i { font-style: normal; }
+*, *::before, *::after { border-radius: 0 !important; box-shadow: none !important; text-shadow: none !important; }
+button, .btn, .copy, .reset { text-transform: lowercase; font-weight: 500; }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNDM2Ljg1IDY4OS4wMCIgd2lkdGg9IjM0MzciIGhlaWdodD0iNjg5Ij4KPHRpdGxlPm01Mi5zdHVkaW8gwrcgdWtsYWQgcG96aW9teSDCtyBuYSBqYXNuZSB0bG88L3RpdGxlPgo8cGF0aCBmaWxsPSIjMTYxNTE0IiBkPSJNMC4wMCA2NzUuMDBMMC4wMCAzNjcuMDBMMC4wMCAxNDcuMDBMMTMzLjAwIDE0Ny4wMEwxMzQuMDAgMzQzLjAwTDE0Ni4wMCAzNDMuMDBRMTU1LjAwIDI2Ny4wMCAxNzYuNTAgMjIxLjAwUTE5OC4wMCAxNzUuMDAgMjMyLjAwIDE1NC4wMFEyNjYuMDAgMTMzLjAwIDMxMi4wMCAxMzMuMDBRMzQ1LjAwIDEzMy4wMCAzNzAuNTAgMTQzLjUwUTM5Ni4wMCAxNTQuMDAgNDE1LjAwIDE3OC4wMFE0MzQuMDAgMjAyLjAwIDQ0NC4wMCAyNDIuNTBRNDU0LjAwIDI4My4wMCA0NTYuMDAgMzQzLjAwTDQ2Ny4wMCAzNDMuMDBRNDc3LjAwIDI2Ny4wMCA1MDAuMDAgMjIxLjUwUTUyMy4wMCAxNzYuMDAgNTU5LjAwIDE1NC41MFE1OTUuMDAgMTMzLjAwIDY0Mi4wMCAxMzMuMDBRNjc4LjAwIDEzMy4wMCA3MDYuMDAgMTQ1LjUwUTczNC4wMCAxNTguMDAgNzUzLjUwIDE4MC41MFE3NzMuMDAgMjAzLjAwIDc4NS41MCAyMzUuMDBRNzk4LjAwIDI2Ny4wMCA4MDQuMDAgMzA1LjUwUTgxMC4wMCAzNDQuMDAgODEwLjAwIDM4OC4wMEw4MTAuMDAgNjc1LjAwTDY0OC4wMCA2NzUuMDBMNjQ4LjAwIDQwMy4wMFE2NDguMDAgMzg3LjAwIDY0Ni41MCAzNjUuNTBRNjQ1LjAwIDM0NC4wMCA2MzguNTAgMzIzLjAwUTYzMi4wMCAzMDIuMDAgNjE4LjUwIDI4Ny41MFE2MDUuMDAgMjczLjAwIDU4MS4wMCAyNzMuMDBRNTUzLjAwIDI3My4wMCA1MzEuMDAgMjk2LjAwUTUwOS4wMCAzMTkuMDAgNDk2LjAwIDM2Mi41MFE0ODMuMDAgNDA2LjAwIDQ4My4wMCA0NzEuMDBMNDgzLjAwIDY3NS4wMEwzMjUuMDAgNjc1LjAwTDMyNS4wMCA0MDQuMDBRMzI1LjAwIDM4OC4wMCAzMjMuNTAgMzY2LjAwUTMyMi4wMCAzNDQuMDAgMzE2LjAwIDMyMy4wMFEzMTAuMDAgMzAyLjAwIDI5Ni4wMCAyODcuNTBRMjgyLjAwIDI3My4wMCAyNTcuMDAgMjczLjAwUTIzMC4wMCAyNzMuMDAgMjA4LjUwIDI5NC4wMFExODcuMDAgMzE1LjAwIDE3NC4wMCAzNTguNTBRMTYxLjAwIDQwMi4wMCAxNjEuMDAgNDcxLjAwTDE2MS4wMCA2NzUuMDBaTTEwNjguMDAgNjg5LjAwUTk4NS4wMCA2ODkuMDAgOTI5LjAwIDY2Ni4wMFE4NzMuMDAgNjQzLjAwIDg0NS4wMCA1OTguNTBRODE3LjAwIDU1NC4wMCA4MTguMDAgNDkyLjAwTDk3MS4wMCA0NzMuMDBROTczLjAwIDUxNS4wMCA5OTkuNTAgNTM3LjAwUTEwMjYuMDAgNTU5LjAwIDEwNzAuMDAgNTU5LjAwUTExMjEuMDAgNTU5LjAwIDExNDYuMDAgNTMwLjAwUTExNzEuMDAgNTAxLjAwIDExNzEuMDAgNDQ4LjAwUTExNzEuMDAgNDIxLjAwIDExNjUuMDAgMzk5LjUwUTExNTkuMDAgMzc4LjAwIDExNDcuNTAgMzYzLjUwUTExMzYuMDAgMzQ5LjAwIDExMTkuNTAgMzQyLjAwUTExMDMuMDAgMzM1LjAwIDEwODEuMDAgMzM1LjAwUTEwNjYuMDAgMzM1LjAwIDEwNTIuNTAgMzM4LjUwUTEwMzkuMDAgMzQyLjAwIDEwMjcuNTAgMzUwLjAwUTEwMTYuMDAgMzU4LjAwIDEwMDcuMDAgMzcwLjAwUTk5OC4wMCAzODIuMDAgOTkyLjAwIDM5OC4wMEw4MzAuMDAgMzk4LjAwTDg2MC4wMCAxNC4wMEwxMzEwLjAwIDE0LjAwTDEzMTAuMDAgMTQ4LjAwTDk5NS4wMCAxNDguMDBMOTc4LjAwIDM0My4wMEw5ODQuMDAgMzQzLjAwUTk5OS4wMCAyODguMDAgMTA0MC4wMCAyNTUuNTBRMTA4MS4wMCAyMjMuMDAgMTE0Ni4wMCAyMjMuMDBRMTIwOS4wMCAyMjMuMDAgMTI1Mi4wMCAyNTEuNTBRMTI5NS4wMCAyODAuMDAgMTMxNi41MCAzMzAuNTBRMTMzOC4wMCAzODEuMDAgMTMzOC4wMCA0NTAuMDBRMTMzOC4wMCA1MzEuMDAgMTMwNi41MCA1ODQuMDBRMTI3NS4wMCA2MzcuMDAgMTIxNC41MCA2NjMuMDBRMTE1NC4wMCA2ODkuMDAgMTA2OC4wMCA2ODkuMDBaTTEzNDAuMDAgNjc1LjAwTDEzNDAuMDAgNTExLjAwTDE1OTEuMDAgMzQ1LjAwUTE2MTAuMDAgMzMyLjAwIDE2MjYuNTAgMzE3LjAwUTE2NDMuMDAgMzAyLjAwIDE2NTUuMDAgMjg1LjAwUTE2NjcuMDAgMjY4LjAwIDE2NzQuMDAgMjQ5LjUwUTE2ODEuMDAgMjMxLjAwIDE2ODEuMDAgMjExLjAwUTE2ODEuMDAgMTg3LjAwIDE2NzAuMDAgMTY5LjUwUTE2NTkuMDAgMTUyLjAwIDE2MzguNTAgMTQzLjAwUTE2MTguMDAgMTM0LjAwIDE1OTAuMDAgMTM0LjAwUTE1NTcuMDAgMTM0LjAwIDE1MzYuNTAgMTQ1LjUwUTE1MTYuMDAgMTU3LjAwIDE1MDUuMDAgMTc2LjUwUTE0OTQuMDAgMTk2LjAwIDE0OTEuMDAgMjE5LjUwUTE0ODguMDAgMjQzLjAwIDE0OTAuMDAgMjY2LjAwTDEzMzcuMDAgMjQ2LjAwUTEzMzAuMDAgMTY4LjAwIDEzNTkuNTAgMTEzLjUwUTEzODkuMDAgNTkuMDAgMTQ0OS4wMCAyOS41MFExNTA5LjAwIDAuMDAgMTU5NC4wMCAwLjAwUTE2NzEuMDAgMC4wMCAxNzI2LjAwIDIzLjUwUTE3ODEuMDAgNDcuMDAgMTgxMS41MCA5Mi4wMFExODQyLjAwIDEzNy4wMCAxODQyLjAwIDIwMi4wMFExODQyLjAwIDI0OS4wMCAxODI3LjAwIDI4Ny4wMFExODEyLjAwIDMyNS4wMCAxNzg3LjAwIDM1NS41MFExNzYyLjAwIDM4Ni4wMCAxNzI5LjUwIDQxMS4wMFExNjk3LjAwIDQzNi4wMCAxNjYxLjAwIDQ1OC4wMEwxNTI4LjAwIDUzOS4wMEwxNTI4LjAwIDU0NS4wMEwxODUwLjAwIDU0Mi4wMEwxODUwLjAwIDY3NS4wMFoiLz48cmVjdCB4PSIxOTE0LjE1IiB5PSI1MDEuOTIiIHdpZHRoPSIxNzMuMDgiIGhlaWdodD0iMTczLjA4IiBmaWxsPSIjRDI0OTFFIi8+PHBhdGggZmlsbD0iIzE2MTUxNCIgZD0iTTI0MDkuMTkgNjgwLjUwUTIzODcuNjIgNjgwLjUwIDIzNjkuNjMgNjc2LjA2UTIzNTEuNjUgNjcxLjYyIDIzMzguNzUgNjYyLjMxUTIzMjUuODUgNjUzLjAwIDIzMTkuMDggNjM4LjE5UTIzMTIuMzEgNjIzLjM4IDIzMTIuNzMgNjAzLjA4TDIzNTIuOTIgNTk2LjMxUTIzNTIuNTAgNjEzLjIzIDIzNTkuNDggNjI0LjAyUTIzNjYuNDYgNjM0LjgxIDIzNzkuNzkgNjM5Ljg4UTIzOTMuMTIgNjQ0Ljk2IDI0MTAuODggNjQ0Ljk2UTI0MzMuMzEgNjQ0Ljk2IDI0NDYuMDAgNjM3LjU2UTI0NTguNjkgNjMwLjE1IDI0NTguNjkgNjE2LjYyUTI0NTguNjkgNjA2LjA0IDI0NTIuMTMgNjAwLjMzUTI0NDUuNTggNTk0LjYyIDI0MzMuMTAgNTkwLjgxUTI0MjAuNjIgNTg3LjAwIDI0MDMuMjcgNTgzLjYyUTIzODUuOTIgNTc5LjgxIDIzNzAuMDYgNTc1LjM3UTIzNTQuMTkgNTcwLjkyIDIzNDEuNzEgNTYzLjk0UTIzMjkuMjMgNTU2Ljk2IDIzMjIuMjUgNTQ1LjU0UTIzMTUuMjcgNTM0LjEyIDIzMTUuMjcgNTE2Ljc3UTIzMTUuMjcgNDk2LjA0IDIzMjYuMDYgNDgxLjAyUTIzMzYuODUgNDY2LjAwIDIzNTYuOTQgNDU3Ljc1UTIzNzcuMDQgNDQ5LjUwIDI0MDQuMTIgNDQ5LjUwUTI0MjkuNTAgNDQ5LjUwIDI0NTAuMDIgNDU3LjU0UTI0NzAuNTQgNDY1LjU4IDI0ODIuMzggNDgyLjA4UTI0OTQuMjMgNDk4LjU4IDI0OTMuODEgNTIzLjk2TDI0NTMuNjIgNTMxLjE1UTI0NTQuNDYgNTE1LjkyIDI0NDcuOTAgNTA1Ljc3UTI0NDEuMzUgNDk1LjYyIDI0MjkuNTAgNDkwLjU0UTI0MTcuNjUgNDg1LjQ2IDI0MDIuMDAgNDg1LjQ2UTIzODIuMTIgNDg1LjQ2IDIzNzAuNDggNDkzLjI5UTIzNTguODUgNTAxLjEyIDIzNTguODUgNTE0LjIzUTIzNTguODUgNTI0LjgxIDIzNjYuMDQgNTMwLjk0UTIzNzMuMjMgNTM3LjA4IDIzODYuMTMgNTQwLjY3UTIzOTkuMDQgNTQ0LjI3IDI0MTUuNTQgNTQ3LjY1UTI0MzEuMTkgNTUwLjYyIDI0NDYuNDIgNTU0LjYzUTI0NjEuNjUgNTU4LjY1IDI0NzQuMzUgNTY1LjYzUTI0ODcuMDQgNTcyLjYyIDI0OTQuODcgNTg0LjQ2UTI1MDIuNjkgNTk2LjMxIDI1MDIuNjkgNjE0LjkyUTI1MDIuNjkgNjM1LjY1IDI0OTEuNDggNjUwLjI1UTI0ODAuMjcgNjY0Ljg1IDI0NTkuMzMgNjcyLjY3UTI0MzguMzggNjgwLjUwIDI0MDkuMTkgNjgwLjUwWk0yNjA2Ljc3IDY3OS4yM1EyNTg4LjU4IDY3OS4yMyAyNTc2LjEwIDY3My45NFEyNTYzLjYyIDY2OC42NSAyNTU2LjAwIDY1OC45MlEyNTQ4LjM4IDY0OS4xOSAyNTQ1LjIxIDYzNi4yOVEyNTQyLjA0IDYyMy4zOCAyNTQyLjA0IDYwOS4wMEwyNTQyLjA0IDQ5My4wOEwyNTEzLjI3IDQ5My4wOEwyNTEzLjY5IDQ1OC44MUwyNTI2LjM4IDQ1OC44MVEyNTQxLjYyIDQ1Ny41NCAyNTQ4LjM4IDQ1MC4zNVEyNTU1LjE1IDQ0My4xNSAyNTU2Ljg1IDQyNy45MkwyNTU5LjM4IDQwNi43N0wyNTg3LjMxIDQwNi43N0wyNTg3LjMxIDQ1NS40MkwyNjQ0Ljg1IDQ1NS40MkwyNjQ0Ljg1IDQ5My45MkwyNTg3LjMxIDQ5My45MkwyNTg3LjMxIDYwNi40NlEyNTg3LjMxIDYyNC4yMyAyNTk1LjU2IDYzMS4wMFEyNjAzLjgxIDYzNy43NyAyNjE2LjA4IDYzNy43N1EyNjIzLjI3IDYzNy43NyAyNjMxLjEwIDYzNS42NVEyNjM4LjkyIDYzMy41NCAyNjQ1LjI3IDYyOC44OEwyNjQ1LjI3IDY3Mi40NlEyNjM0LjI3IDY3Ni4yNyAyNjI0Ljc1IDY3Ny43NVEyNjE1LjIzIDY3OS4yMyAyNjA2Ljc3IDY3OS4yM1pNMjc0Ni44MSA2ODAuNTBRMjcyOS44OCA2ODAuNTAgMjcxNy4xOSA2NzUuMDBRMjcwNC41MCA2NjkuNTAgMjY5Ni4wNCA2NTkuMzVRMjY4Ny41OCA2NDkuMTkgMjY4Mi41MCA2MzUuMDJRMjY3Ny40MiA2MjAuODUgMjY3NS4xMCA2MDMuNTBRMjY3Mi43NyA1ODYuMTUgMjY3Mi43NyA1NjYuMjdMMjY3Mi43NyA0NTUuNDJMMjcxOS4zMSA0NTUuNDJMMjcxOS4zMSA1NjAuMzVRMjcxOS4zMSA1NzQuMzEgMjcyMC4xNSA1ODguMjdRMjcyMS4wMCA2MDIuMjMgMjcyNC44MSA2MTMuODdRMjcyOC42MiA2MjUuNTAgMjczNy4wOCA2MzIuNjlRMjc0NS41NCA2MzkuODggMjc2MS4xOSA2MzkuODhRMjc3NC43MyA2MzkuODggMjc4NS4xMCA2MzMuMTJRMjc5NS40NiA2MjYuMzUgMjgwMi42NSA2MTMuNDRRMjgwOS44NSA2MDAuNTQgMjgxMy42NSA1ODEuNzFRMjgxNy40NiA1NjIuODggMjgxOC4zMSA1MzguMzVMMjgxOC4zMSA0NTUuNDJMMjg2NC4wMCA0NTUuNDJMMjg2NC4wMCA1NzEuNzdMMjg2NC40MiA2NzUuMDBMMjgyMy44MSA2NzUuMDBMMjgyNy42MiA1OTAuMzhMMjgyMi45NiA1OTAuMzhRMjgxOC43MyA2MjIuOTYgMjgwOC43OSA2NDIuODVRMjc5OC44NSA2NjIuNzMgMjc4My40MCA2NzEuNjJRMjc2Ny45NiA2ODAuNTAgMjc0Ni44MSA2ODAuNTBaTTI5ODUuMDAgNjgwLjUwUTI5NjAuMDQgNjgwLjUwIDI5NDAuMzcgNjY3LjYwUTI5MjAuNjkgNjU0LjY5IDI5MDkuMjcgNjI4Ljg4UTI4OTcuODUgNjAzLjA4IDI4OTcuODUgNTY0LjU4UTI4OTcuODUgNTI4LjE5IDI5MDguMjEgNTAyLjM4UTI5MTguNTggNDc2LjU4IDI5MzguMDQgNDYzLjA0UTI5NTcuNTAgNDQ5LjUwIDI5ODMuMzEgNDQ5LjUwUTMwMDUuMzEgNDQ5LjUwIDMwMjAuNzUgNDU4LjgxUTMwMzYuMTkgNDY4LjEyIDMwNDUuNzEgNDg2LjEwUTMwNTUuMjMgNTA0LjA4IDMwNTkuNDYgNTI5Ljg4TDMwNjQuOTYgNTI5Ljg4UTMwNjIuNDIgNTEyLjk2IDMwNjAuNTIgNDk4LjM3UTMwNTguNjIgNDgzLjc3IDMwNTcuNTYgNDcxLjA4UTMwNTYuNTAgNDU4LjM4IDMwNTYuNTAgNDQ3LjgxTDMwNTYuNTAgMzgyLjY1TDMxMDMuMDQgMzgyLjY1TDMxMDIuNjIgNTc3LjY5TDMxMDMuMDQgNjc1LjAwTDMwNjEuNTggNjc1LjAwTDMwNjQuMTIgNjA1LjYyTDMwNTkuNDYgNjA1LjYyUTMwNTQuMzggNjMwLjU4IDMwNDQuNDQgNjQ3LjI5UTMwMzQuNTAgNjY0LjAwIDMwMTkuOTAgNjcyLjI1UTMwMDUuMzEgNjgwLjUwIDI5ODUuMDAgNjgwLjUwWk0yOTk3LjI3IDY0Mi4wMFEzMDEyLjA4IDY0Mi4wMCAzMDIzLjA4IDYzNS4wMlEzMDM0LjA4IDYyOC4wNCAzMDQxLjQ4IDYxNi44M1EzMDQ4Ljg4IDYwNS42MiAzMDUyLjQ4IDU5Mi43MVEzMDU2LjA4IDU3OS44MSAzMDU2LjA4IDU2Ny45NkwzMDU2LjA4IDU2My43M1EzMDU2LjA4IDU1NS4yNyAzMDUzLjk2IDU0NS4zM1EzMDUxLjg1IDUzNS4zOCAzMDQ3LjQwIDUyNS40NFEzMDQyLjk2IDUxNS41MCAzMDM1Ljk4IDUwNy40NlEzMDI5LjAwIDQ5OS40MiAzMDE5LjY5IDQ5NC4zNVEzMDEwLjM4IDQ4OS4yNyAyOTk4LjEyIDQ4OS4yN1EyOTgxLjYyIDQ4OS4yNyAyOTY5LjU2IDQ5OS4wMFEyOTU3LjUwIDUwOC43MyAyOTUxLjE1IDUyNi4wOFEyOTQ0LjgxIDU0My40MiAyOTQ0LjgxIDU2Ni4yN1EyOTQ0LjgxIDU4OC42OSAyOTUwLjk0IDYwNS44M1EyOTU3LjA4IDYyMi45NiAyOTY4LjkyIDYzMi40OFEyOTgwLjc3IDY0Mi4wMCAyOTk3LjI3IDY0Mi4wMFpNMzE0NC4wOCA2NzUuMDBMMzE0NC4wOCA0NTUuNDJMMzE5MC4xOSA0NTUuNDJMMzE5MC4xOSA2NzUuMDBaTTMxNjYuOTIgNDI2LjY1UTMxNTIuNTQgNDI2LjY1IDMxNDUuMTMgNDIwLjUyUTMxMzcuNzMgNDE0LjM4IDMxMzcuNzMgNDAyLjk2UTMxMzcuNzMgMzkxLjEyIDMxNDUuMTMgMzg0Ljk4UTMxNTIuNTQgMzc4Ljg1IDMxNjYuOTIgMzc4Ljg1UTMxODEuMzEgMzc4Ljg1IDMxODguNzEgMzg0Ljk4UTMxOTYuMTIgMzkxLjEyIDMxOTYuMTIgNDAyLjk2UTMxOTYuMTIgNDE0LjM4IDMxODguNzEgNDIwLjUyUTMxODEuMzEgNDI2LjY1IDMxNjYuOTIgNDI2LjY1Wk0zMzMwLjY1IDY4MC41MFEzMjk5Ljc3IDY4MC41MCAzMjc1LjQ0IDY2Ny42MFEzMjUxLjEyIDY1NC42OSAzMjM3LjM3IDYyOC44OFEzMjIzLjYyIDYwMy4wOCAzMjIzLjYyIDU2NS4wMFEzMjIzLjYyIDUyNi4wOCAzMjM3Ljc5IDUwMC40OFEzMjUxLjk2IDQ3NC44OCAzMjc1Ljg3IDQ2Mi4xOVEzMjk5Ljc3IDQ0OS41MCAzMzI5LjgxIDQ0OS41MFEzMzYwLjY5IDQ0OS41MCAzMzg0LjgxIDQ2Mi42MlEzNDA4LjkyIDQ3NS43MyAzNDIyLjg4IDUwMS41NFEzNDM2Ljg1IDUyNy4zNSAzNDM2Ljg1IDU2NS44NVEzNDM2Ljg1IDYwNC43NyAzNDIyLjg4IDYzMC4xNVEzNDA4LjkyIDY1NS41NCAzMzg0LjgxIDY2OC4wMlEzMzYwLjY5IDY4MC41MCAzMzMwLjY1IDY4MC41MFpNMzMzMS41MCA2NDQuMTJRMzM0NC4xOSA2NDQuMTIgMzM1NC45OCA2MzkuNDZRMzM2NS43NyA2MzQuODEgMzM3My42MCA2MjUuNTBRMzM4MS40MiA2MTYuMTkgMzM4NS44NyA2MDEuODFRMzM5MC4zMSA1ODcuNDIgMzM5MC4zMSA1NjcuOTZRMzM5MC4zMSA1NDcuNjUgMzM4NS42NSA1MzIuNjNRMzM4MS4wMCA1MTcuNjIgMzM3Mi43NSA1MDcuNDZRMzM2NC41MCA0OTcuMzEgMzM1My4yOSA0OTIuNDRRMzM0Mi4wOCA0ODcuNTggMzMyOC45NiA0ODcuNThRMzMxNi42OSA0ODcuNTggMzMwNS45MCA0OTIuMjNRMzI5NS4xMiA0OTYuODggMzI4Ny4wOCA1MDYuNDBRMzI3OS4wNCA1MTUuOTIgMzI3NC42MCA1MzAuNTJRMzI3MC4xNSA1NDUuMTIgMzI3MC4xNSA1NjQuMTVRMzI3MC4xNSA1ODQuMDQgMzI3NC42MCA1OTkuMDZRMzI3OS4wNCA2MTQuMDggMzI4Ny4yOSA2MjQuMjNRMzI5NS41NCA2MzQuMzggMzMwNi45NiA2MzkuMjVRMzMxOC4zOCA2NDQuMTIgMzMzMS41MCA2NDQuMTJaIi8+Cjwvc3ZnPgo=" alt="m52.studio">
+    <span class="eyebrow">Film marki · Grupa Moderator</span>
+  </div>
+
+  <div class="intro">
+    <span class="eyebrow">Wycena</span>
+    <h1>Bydgoszcz, w której <em>chce się mieszkać</em></h1>
+    <p>Wybierz, co ma się znaleźć w filmie. Suma liczy się od razu, a każda pozycja ma swoją cenę. Gdy wybierzecie, kliknijcie „Skopiuj wycenę” i wklejcie ją w odpowiedzi na mój mail.</p>
+  </div>
+
+  <div class="grid">
+    <div class="options">
+      <div class="opt" id="opt-f15">
+        <div class="opt-row">
+          <div class="opt-main"><span class="opt-name">Film 15 s</span><span class="opt-desc">Każdy format osobno. Jedna inwestycja w cenie filmu.</span></div>
+          <div class="opt-price"><span class="opt-sum" data-sum="f15"></span></div>
+        </div>
+        <div class="fmt-row">
+          <label class="toggle"><input type="checkbox" id="f15h" aria-label="Film 15 s, Poziom 16:9"><span></span></label>
+          <span class="fmt-name">Poziom 16:9</span>
+          <span class="fmt-price" data-price="f15h"></span>
+        </div>
+        <div class="fmt-row">
+          <label class="toggle"><input type="checkbox" id="f15v" aria-label="Film 15 s, Pion 9:16"><span></span></label>
+          <span class="fmt-name">Pion 9:16</span>
+          <span class="fmt-price" data-price="f15v"></span>
+        </div>
+      </div>
+
+      <div class="opt" id="opt-f30">
+        <div class="opt-row">
+          <div class="opt-main"><span class="opt-name">Film 30 s</span><span class="opt-desc">Każdy format osobno. Jedna inwestycja w cenie filmu.</span></div>
+          <div class="opt-price"><span class="opt-sum" data-sum="f30"></span></div>
+        </div>
+        <div class="fmt-row">
+          <label class="toggle"><input type="checkbox" id="f30h" aria-label="Film 30 s, Poziom 16:9"><span></span></label>
+          <span class="fmt-name">Poziom 16:9</span>
+          <span class="fmt-price" data-price="f30h"></span>
+        </div>
+        <div class="fmt-row">
+          <label class="toggle"><input type="checkbox" id="f30v" aria-label="Film 30 s, Pion 9:16"><span></span></label>
+          <span class="fmt-name">Pion 9:16</span>
+          <span class="fmt-price" data-price="f30v"></span>
+        </div>
+      </div>
+
+      <div class="opt on" id="opt-inv">
+        <div class="opt-row">
+          <div class="opt-main"><span class="opt-name">Inwestycje w filmie</span><span class="opt-desc">Pierwsza jest w cenie filmu. Każda kolejna to dopłata, raz na całe zamówienie.</span></div>
+          <div class="opt-price"><span data-price="inv"></span><span class="opt-sum" data-sum="inv"></span></div>
+        </div>
+        <div class="sub-row">
+          <span class="stepper"><button type="button" id="inv-minus" aria-label="Mniej inwestycji">−</button><output id="inv-count" aria-live="polite">1</output><button type="button" id="inv-plus" aria-label="Więcej inwestycji">+</button></span>
+          <span id="inv-label">inwestycja</span><span class="free">(pierwsza w cenie filmu, 0 zł)</span>
+        </div>
+      </div>
+
+      <div class="opt" id="opt-dron">
+        <div class="opt-row">
+          <label class="toggle"><input type="checkbox" id="dron" aria-label="Ujęcia z drona"><span></span></label>
+          <div class="opt-main"><span class="opt-name">Ujęcia z drona</span><span class="opt-desc">Tylko przy inwestycjach, które nie mają jeszcze swoich ujęć z drona. W jednym formacie.</span></div>
+          <div class="opt-price"><span data-price="dron"></span><span class="opt-sum" data-sum="dron"></span></div>
+        </div>
+        <div class="sub-row">
+          <span class="stepper"><button type="button" id="dron-minus" aria-label="Mniej inwestycji z dronem">−</button><output id="dron-count" aria-live="polite">1</output><button type="button" id="dron-plus" aria-label="Więcej inwestycji z dronem">+</button></span>
+          <span id="dron-label">inwestycja</span><span class="free" id="dron-of"></span>
+        </div>
+        <div class="sub-row"><label class="check"><input type="checkbox" id="dron2"> Dron także w drugim formacie <span data-price="dron2"></span></label></div>
+      </div>
+
+      <div class="opt" id="opt-lektor">
+        <div class="opt-row">
+          <div class="opt-main"><span class="opt-name">Lektor</span><span class="opt-desc">Głos, który prowadzi film. Obie opcje w tej samej cenie.</span></div>
+          <div class="opt-price"><span data-price="lektor"></span><span class="opt-sum" data-sum="lektor"></span></div>
+        </div>
+        <div class="choice" role="radiogroup" aria-label="Lektor">
+          <label class="radio"><input type="radio" name="lektor" id="lektor-none" value="none"> Bez lektora</label>
+          <label class="radio"><input type="radio" name="lektor" id="lektor-firma" value="firma"> Ktoś z Waszej firmy</label>
+          <label class="radio"><input type="radio" name="lektor" id="lektor-ai" value="ai"> Głos AI</label>
+        </div>
+      </div>
+    </div>
+
+    <aside class="summary" aria-labelledby="sum-h">
+      <h2 id="sum-h">Twoja wycena</h2>
+      <ul class="lines" id="lines"></ul>
+      <div class="totals">
+        <div class="tot big"><span>Netto</span><span id="t-net">0 zł</span></div>
+        <div class="tot small"><span>VAT 23%</span><span id="t-vat">0 zł</span></div>
+        <div class="tot small"><span>Brutto</span><span id="t-gross">0 zł</span></div>
+      </div>
+      <div class="deposit"><span>Zaliczka 50% przy akceptacji</span><span id="t-dep">0 zł netto</span></div>
+      <p class="note">Wycena orientacyjna. Ostateczną kwotę potwierdzę mailem po Waszym wyborze.</p>
+      <div class="actions"><button type="button" class="copy" id="copy">Skopiuj wycenę</button><button type="button" class="reset" id="reset">Wyczyść wybór</button></div>
+      <textarea id="copy-text" class="copy-text" readonly hidden aria-label="Wycena do skopiowania"></textarea>
+      <p class="note" id="copy-msg" aria-live="polite"></p>
+    </aside>
+  </div>
+
+  <div class="foot">
+    <span>Michał Jabłoński · m52.studio · tel. 501 698 896 · Instagram @m52.studio</span>
+    <span>Ceny netto · grudzień 2026</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Prices in PLN net, set by Michał on 2026-11-29.
+  var PRICE = { f15: 650, f30: 850, nextInvestment: 650, dronPerInvestment: 250, dron2PerInvestment: 250, lektor: 350 };
+  var MAX_INV = 10;
+  var EXAMPLE = { f15h: false, f15v: false, f30h: false, f30v: false, inv: 1, dron: false, dronInv: 1, dron2: false, lektor: 'none' };
+  var LEKTOR = { firma: 'Lektor: ktoś z Waszej firmy', ai: 'Lektor: głos AI' };
+  var FILMS = [['f15h', 'Film 15 s, poziom 16:9', 'f15'], ['f15v', 'Film 15 s, pion 9:16', 'f15'], ['f30h', 'Film 30 s, poziom 16:9', 'f30'], ['f30v', 'Film 30 s, pion 9:16', 'f30']];
+
+  var state = JSON.parse(JSON.stringify(EXAMPLE));
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n) { return Math.round(n).toLocaleString('pl-PL').replace(/\u202f/g, '\u00a0') + '\u00a0zł'; };
+  var invWord = function (n) {
+    if (n === 1) return 'inwestycja';
+    var d = n % 10, t = n % 100;
+    return (d >= 2 && d <= 4 && (t < 12 || t > 14)) ? 'inwestycje' : 'inwestycji';
+  };
+  var anyFilm = function () { return state.f15h || state.f15v || state.f30h || state.f30v; };
+
+  function lines() {
+    var out = [];
+    FILMS.forEach(function (f) { if (state[f[0]]) out.push([f[1], PRICE[f[2]]]); });
+    if (anyFilm() && state.inv > 1) out.push(['Kolejne inwestycje: ' + (state.inv - 1) + ' × ' + fmt(PRICE.nextInvestment), (state.inv - 1) * PRICE.nextInvestment]);
+    if (anyFilm() && state.dron) out.push(['Dron: ' + state.dronInv + ' × ' + fmt(PRICE.dronPerInvestment), state.dronInv * PRICE.dronPerInvestment]);
+    if (anyFilm() && state.dron && state.dron2) out.push(['Dron w drugim formacie: ' + state.dronInv + ' × ' + fmt(PRICE.dron2PerInvestment), state.dronInv * PRICE.dron2PerInvestment]);
+    if (anyFilm() && state.lektor !== 'none') out.push([LEKTOR[state.lektor], PRICE.lektor]);
+    return out;
+  }
+
+  function render() {
+    FILMS.forEach(function (f) { $(f[0]).checked = state[f[0]]; });
+    $('dron').checked = state.dron; $('dron2').checked = state.dron2; $('dron2').disabled = !state.dron;
+    ['none', 'firma', 'ai'].forEach(function (v) { $('lektor-' + v).checked = state.lektor === v; });
+    if (state.dronInv > state.inv) state.dronInv = state.inv;
+    $('dron-count').textContent = state.dronInv;
+    $('dron-label').textContent = invWord(state.dronInv);
+    $('dron-of').textContent = '(z ' + state.inv + ' w filmie)';
+    $('dron-minus').disabled = !state.dron || state.dronInv <= 1;
+    $('dron-plus').disabled = !state.dron || state.dronInv >= state.inv;
+    $('opt-f15').classList.toggle('on', state.f15h || state.f15v);
+    $('opt-f30').classList.toggle('on', state.f30h || state.f30v);
+    $('opt-dron').classList.toggle('on', state.dron);
+    $('opt-lektor').classList.toggle('on', state.lektor !== 'none');
+    $('inv-count').textContent = state.inv;
+    $('inv-label').textContent = invWord(state.inv);
+    $('inv-minus').disabled = state.inv <= 1;
+    $('inv-plus').disabled = state.inv >= MAX_INV;
+
+    var P = function (k, html) { document.querySelectorAll('[data-price="' + k + '"]').forEach(function (el) { el.innerHTML = html; }); };
+    ['f15h', 'f15v'].forEach(function (k) { P(k, fmt(PRICE.f15) + '<small>netto</small>'); });
+    ['f30h', 'f30v'].forEach(function (k) { P(k, fmt(PRICE.f30) + '<small>netto</small>'); });
+    P('inv', '+' + fmt(PRICE.nextInvestment) + '<small>za każdą od drugiej</small>');
+    P('dron', fmt(PRICE.dronPerInvestment) + '<small>za inwestycję</small>');
+    P('dron2', '(+' + fmt(PRICE.dron2PerInvestment) + ' za inwestycję)');
+    P('lektor', fmt(PRICE.lektor) + '<small>netto, każda opcja</small>');
+
+    var films = anyFilm();
+    var S = function (k, on, amount, label) { document.querySelectorAll('[data-sum="' + k + '"]').forEach(function (el) { el.textContent = on ? 'W wycenie: ' + fmt(amount) : (label || 'Nie wybrano'); el.classList.toggle('off', !on); }); };
+    var n15 = (state.f15h ? 1 : 0) + (state.f15v ? 1 : 0), n30 = (state.f30h ? 1 : 0) + (state.f30v ? 1 : 0);
+    S('f15', n15 > 0, n15 * PRICE.f15);
+    S('f30', n30 > 0, n30 * PRICE.f30);
+    S('inv', films && state.inv > 1, (state.inv - 1) * PRICE.nextInvestment, films ? 'W wycenie: 0 zł' : 'Najpierw wybierz film');
+    var dronSum = state.dronInv * (PRICE.dronPerInvestment + (state.dron2 ? PRICE.dron2PerInvestment : 0));
+    S('dron', films && state.dron, dronSum);
+    S('lektor', films && state.lektor !== 'none', PRICE.lektor);
+
+    var ls = lines();
+    var ul = $('lines');
+    ul.replaceChildren();
+    if (!ls.length) {
+      var li0 = document.createElement('li'); li0.className = 'empty';
+      li0.textContent = 'Wybierz film 15 s albo 30 s, żeby zobaczyć sumę.';
+      ul.appendChild(li0);
+    }
+    var net = 0;
+    ls.forEach(function (l) {
+      net += l[1];
+      var li = document.createElement('li');
+      var a = document.createElement('span'); a.textContent = l[0];
+      var b = document.createElement('span'); b.textContent = fmt(l[1]);
+      li.append(a, b); ul.appendChild(li);
+    });
+    var vat = Math.round(net * 0.23);
+    $('t-net').textContent = fmt(net);
+    $('t-vat').textContent = fmt(vat);
+    $('t-gross').textContent = fmt(net + vat);
+    $('t-dep').textContent = fmt(net / 2) + ' netto';
+    document.querySelectorAll('input[type=checkbox], input[type=radio]').forEach(function (i) { i.toggleAttribute('checked', i.checked); });
+  }
+
+  ['f15h', 'f15v', 'f30h', 'f30v', 'dron', 'dron2'].forEach(function (id) {
+    $(id).addEventListener('change', function (e) { state[id] = e.target.checked; if (id === 'dron' && !state.dron) state.dron2 = false; render(); });
+  });
+  $('inv-minus').addEventListener('click', function () { if (state.inv > 1) { state.inv--; render(); } });
+  $('inv-plus').addEventListener('click', function () { if (state.inv < MAX_INV) { state.inv++; render(); } });
+  ['none', 'firma', 'ai'].forEach(function (v) { $('lektor-' + v).addEventListener('change', function () { state.lektor = v; render(); }); });
+  $('dron-minus').addEventListener('click', function () { if (state.dronInv > 1) { state.dronInv--; render(); } });
+  $('dron-plus').addEventListener('click', function () { if (state.dronInv < state.inv) { state.dronInv++; render(); } });
+  function summaryText() {
+    var out = ['Wycena filmu marki: Grupa Moderator (m52.studio)', ''];
+    var net = 0;
+    lines().forEach(function (l) { net += l[1]; out.push(l[0] + (l[0].indexOf(':') >= 0 ? ' = ' : ': ') + fmt(l[1])); });
+    var vat = Math.round(net * 0.23);
+    out.push('', 'Netto: ' + fmt(net), 'VAT 23%: ' + fmt(vat), 'Brutto: ' + fmt(net + vat), 'Zaliczka 50%: ' + fmt(net / 2) + ' netto');
+    return out.join('\n').replace(/\u00a0/g, ' ');
+  }
+  $('copy').addEventListener('click', function () {
+    var text = summaryText(), msg = $('copy-msg'), ta = $('copy-text');
+    var fallback = function () {
+      ta.value = text; ta.hidden = false; ta.focus(); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      msg.textContent = ok ? 'Skopiowane. Wklejcie wycenę w odpowiedzi na mail.' : 'Zaznaczyłem tekst wyceny powyżej. Skopiujcie go (Ctrl+C lub Cmd+C) i wklejcie w mail.';
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { ta.hidden = true; msg.textContent = 'Skopiowane. Wklejcie wycenę w odpowiedzi na mail.'; }, fallback);
+    } else { fallback(); }
+  });
+  $('reset').addEventListener('click', function () { state = JSON.parse(JSON.stringify(EXAMPLE)); render(); });
+
+  render();
+})();
+</script>
+
+</body>
+</html>
