@@ -151,13 +151,13 @@ const PRZEJSCIA = {
   pokoj5:     [{ do: 'hol', przez: DRZWI.pokoj5 }],
   sypialnia:  [{ do: 'hol', przez: DRZWI.sypialnia }],
 };
-const STYLE = { C: 'jasny' };
+const STYLE = { C: 'jasny', E: 'orzech' };
 // rzut3d_C.webp: kadr 1760 x 1070 cm (X 11,80..29,40, Y -13,30..-24,00), piksel = (x, y) * skala
 const RZUT = { x0: 0, y0: 0, w: 1760, h: 1070 };
 
 const q = new URLSearchParams(location.search).get('styl');
 let styl = q in STYLE ? q : 'C';
-const V = '?v=20261208e';   // podbijaj przy kazdej zmianie panoram/rzutow
+const V = '?v=20261212a';   // podbijaj przy kazdej zmianie panoram/rzutow
 const plik = (k, wer) => `panoramy/${styl}/${k}_${wer}.jpg${V}`;
 
 const el = document.getElementById('scena');

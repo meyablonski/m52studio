@@ -12,7 +12,7 @@ window.MAKIETA_USTAWIENIA = {
   "link": "https://m52.studio/"
  },
  "osiedle": {
-  "obraz": "obrazy/osiedle.jpg?v=20261211e",
+  "obraz": "obrazy/osiedle.jpg?v=20261211f",
   "w": 2560,
   "h": 1440
  },
@@ -1006,7 +1006,7 @@ window.MAKIETA_USTAWIENIA = {
      507
     ]
    ],
-   "widok": "obrazy/widoki/budynekB.jpg?v=20261211e",
+   "widok": "obrazy/widoki/budynekB.jpg?v=20261211f",
    "widok_w": 2560,
    "widok_h": 1440,
    "obrysy_pieter": {
@@ -1969,24 +1969,24 @@ window.MAKIETA_USTAWIENIA = {
  ],
  "rzuty3d": {
   "B": {
-   "B44": "b44/rzut3d_C.webp?v=20261211e"
+   "B44": "b44/rzut3d_C.webp?v=20261211f"
   }
  },
  "wyroznij_spacer": true,
  "filmy": {
-  "B": "filmy/przelot-B.mp4?v=20261211e"
+  "B": "filmy/przelot-B.mp4?v=20261211f"
  },
  "filmy_wstecz": {
-  "B": "filmy/przelot-B-wstecz.mp4?v=20261211e"
+  "B": "filmy/przelot-B-wstecz.mp4?v=20261211f"
  },
  "filmy_pieter": {
-  "B/7": "filmy/B-p7.mp4?v=20261211e"
+  "B/7": "filmy/B-p7.mp4?v=20261211f"
  },
  "filmy_pieter_wstecz": {
-  "B/7": "filmy/B-p7-wstecz.mp4?v=20261211e"
+  "B/7": "filmy/B-p7-wstecz.mp4?v=20261211f"
  },
  "filmy_pietro_osiedle": {
-  "B/7": "filmy/B-p7-osiedle.mp4?v=20261211e"
+  "B/7": "filmy/B-p7-osiedle.mp4?v=20261211f"
  },
  "demo": {
   "budynki": [
