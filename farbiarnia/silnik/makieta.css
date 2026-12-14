@@ -347,3 +347,9 @@ button:focus-visible, .przycisk:focus-visible, .marka a:focus-visible { outline:
   .pinezka b { font-size: 13.5px; }
 }
 #makieta.pion .panel h2 { font-size: 17px; }
+
+/* --- spacer 3D w oknie karty (14.12.2026): pierwsza zakladka, iframe wczytywany przy pokazaniu --- */
+.okno .karta .obraz-spacer { width: 100%; height: min(72vh, 640px); border-radius: 10px; overflow: hidden; background: #111; }
+.okno .karta .obraz-spacer[hidden] { display: none; }
+.okno .karta .obraz-spacer iframe { width: 100%; height: 100%; border: 0; display: block; }
+@media (max-width: 899px), (orientation: portrait) { .okno .karta .obraz-spacer { height: min(62vh, 560px); } }

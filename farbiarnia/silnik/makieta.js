@@ -444,7 +444,8 @@
     const okno = el("div", "okno");
     okno.innerHTML =
       `<button class="zamknij" aria-label="Zamknij">×</button>` +
-      (U.tylko3d ? `<div class="karta r3d">${r3d ? `<img class="obraz3d" src="${esc(r3d)}" alt="Rzut 3D mieszkania ${PM}${esc(m.nr)}">` : `<div class="brak">Rzut 3D w przygotowaniu</div>`}</div>` :
+      (m.spacer ? kartaZeSpacerem(m, r3d) :
+      U.tylko3d ? `<div class="karta r3d">${r3d ? `<img class="obraz3d" src="${esc(r3d)}" alt="Rzut 3D mieszkania ${PM}${esc(m.nr)}">` : `<div class="brak">Rzut 3D w przygotowaniu</div>`}</div>` :
       r3d ? `<div class="karta r3d"><div class="przelacznik maly"><button class="aktywna" data-w="3d">Rzut 3D</button><button data-w="2d">Rzut 2D</button></div><img class="obraz3d" src="${esc(r3d)}" alt="Rzut 3D mieszkania ${PM}${esc(m.nr)}">${m.karta ? `<img class="obraz2d" src="${esc(m.karta)}" alt="Karta mieszkania ${PM}${esc(m.nr)}" hidden>` : ""}</div>`
         : `<div class="karta">${m.karta ? `<img src="${esc(m.karta)}" alt="Karta mieszkania ${PM}${esc(m.nr)}">` : `<div class="brak">${s === "sprzedane" ? "Mieszkanie sprzedane" : "Brak karty mieszkania"}</div>`}</div>`) +
       `<div class="info">` +
@@ -460,7 +461,9 @@
       `</div><div class="stopka">${esc(U.stopka_karty || "")}${D.pobrano ? ` Stan danych: ${new Date(D.pobrano).toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" })}.` : ""}</div></div>`;
     okno.querySelector(".zamknij").addEventListener("click", () => idz({ b: b.nr, p: p.nr }));
     okno.querySelectorAll(".karta img").forEach((img) => img.addEventListener("click", () => window.open(img.getAttribute("src"), "_blank")));
-    okno.querySelectorAll(".karta .przelacznik button").forEach((t) => t.addEventListener("click", () => {
+    okno.querySelectorAll(".karta.ze-spacerem .przelacznik button").forEach((t) => t.addEventListener("click", () => pokazWidok(okno, t.dataset.w)));
+    if (m.spacer) pokazWidok(okno, "spacer");
+    okno.querySelectorAll(".karta:not(.ze-spacerem) .przelacznik button").forEach((t) => t.addEventListener("click", () => {
       const w3 = t.dataset.w === "3d", k = okno.querySelector(".karta");
       k.classList.toggle("r3d", w3);
       k.querySelector(".obraz3d").hidden = !w3; const o2 = k.querySelector(".obraz2d"); if (o2) o2.hidden = w3;
@@ -471,6 +474,26 @@
     oknoTlo.append(okno);
     oknoTlo.onclick = () => idz({ b: b.nr, p: p.nr });
     requestAnimationFrame(() => oknoTlo.classList.add("widoczne"));
+  }
+  // 14.12.2026 (Michał): spacer 3D w oknie karty, jako PIERWSZA zakładka „Spacer 3D | Rzut 3D | Rzut 2D”.
+  // Spacer (iframe) wczytuje się dopiero przy pokazaniu zakładki; przycisk „Wirtualny spacer 3D ↗” zostaje (pełny ekran).
+  function kartaZeSpacerem(m, r3d) {
+    const w = [["spacer", "Spacer 3D"]].concat(r3d ? [["3d", "Rzut 3D"]] : []).concat(m.karta ? [["2d", "Rzut 2D"]] : []);
+    return `<div class="karta r3d ze-spacerem"><div class="przelacznik maly">` +
+      w.map(([k, txt]) => `<button data-w="${k}">${txt}</button>`).join("") + `</div>` +
+      `<div class="obraz-spacer"><iframe data-src="${esc(m.spacer + (m.spacer.includes("?") ? "&" : "?") + "osadzony=1")}" title="Spacer 3D mieszkania ${PM}${esc(m.nr)}" allow="fullscreen; accelerometer; gyroscope" allowfullscreen></iframe></div>` +
+      (r3d ? `<img class="obraz3d" src="${esc(r3d)}" alt="Rzut 3D mieszkania ${PM}${esc(m.nr)}" hidden>` : "") +
+      (m.karta ? `<img class="obraz2d" src="${esc(m.karta)}" alt="Karta mieszkania ${PM}${esc(m.nr)}" hidden>` : "") + `</div>`;
+  }
+  function pokazWidok(okno, w) {
+    const k = okno.querySelector(".karta"); if (!k) return;
+    k.classList.toggle("r3d", w !== "2d");
+    const sp = k.querySelector(".obraz-spacer"), fr = sp && sp.querySelector("iframe");
+    if (sp) sp.hidden = w !== "spacer";
+    if (fr && w === "spacer" && !fr.getAttribute("src")) fr.setAttribute("src", fr.dataset.src);
+    const o3 = k.querySelector(".obraz3d"); if (o3) o3.hidden = w !== "3d";
+    const o2 = k.querySelector(".obraz2d"); if (o2) o2.hidden = w !== "2d";
+    k.querySelectorAll(".przelacznik button").forEach((x) => x.classList.toggle("aktywna", x.dataset.w === w));
   }
   function ukryjKarte() { oknoTlo.classList.remove("widoczne"); }
 
