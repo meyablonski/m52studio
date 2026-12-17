@@ -347,3 +347,10 @@ button:focus-visible, .przycisk:focus-visible, .marka a:focus-visible { outline:
   .pinezka b { font-size: 13.5px; }
 }
 #makieta.pion .panel h2 { font-size: 17px; }
+
+/* 17.12.2026 (Michał): U.pietra_bez_linii - przy wyborze pieter tylko kolor, bez bialej i przerywanej linii */
+.bez-linii .budynek .obrys, .bez-linii .budynek .obrys:hover, .bez-linii .budynek .obrys.podswietl { stroke: none; stroke-dasharray: none; }
+.bez-linii .osiedle .obrys, .bez-linii .osiedle .obrys:hover, .bez-linii .osiedle .obrys.podswietl { stroke: none; stroke-dasharray: none; }
+.bez-linii .budynek .obrys.zablokowane { fill: rgba(0, 0, 0, 0); }
+.bez-linii .budynek .obrys.zablokowane:hover { fill: rgba(60, 60, 60, 0.4); }
+.bez-linii .budynek .obrys:not(.zablokowane):hover, .bez-linii .budynek .obrys:not(.zablokowane).podswietl { fill: rgba(var(--wolne), 0.45); }

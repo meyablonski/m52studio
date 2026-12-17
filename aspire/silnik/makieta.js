@@ -67,6 +67,7 @@
   // ---------- szkielet strony ----------
   const root = document.getElementById("makieta");
   root.classList.toggle("pion", PION);
+  root.classList.toggle("bez-linii", !!U.pietra_bez_linii);   // 17.12 (Michał): przy wyborze pieter sam kolor, bez linii
   // obrot telefonu: przeladuj strone w drugiej wersji (pionowa <-> pozioma), ten sam widok z linku
   if (U0.pion) addEventListener("resize", () => { if (pionowy() !== PION) location.reload(); });
   if (U.kolor) document.documentElement.style.setProperty("--akcent", U.kolor);
